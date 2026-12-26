@@ -1,70 +1,61 @@
 # andrewusher.dev
 
-Personal portfolio and blog site built with Astro and React.
+[Andrew Usher’s personal site](https://andrewusher.dev) brings together his technical blog, journal, projects, and recent GitHub activity. Readers can search posts, browse by tag or date, follow a series, or subscribe via [RSS](https://andrewusher.dev/rss.xml).
 
-## Tech Stack
+## Run locally
 
-- **Framework**: Astro 6
-- **UI**: React 19 with Astro integration
-- **Styling**: TailwindCSS v4
-- **Content**: Markdown/MDX with content collections
-- **Deployment**: Vercel
-
-## Development
-
-Install dependencies:
+Use Node.js 24.19.0 or newer and pnpm 12.21.0, as specified in [package.json](package.json).
 
 ```sh
-npm install
+pnpm install
+pnpm dev
 ```
 
-Start the development server:
+Open [localhost:4321](http://localhost:4321). To test search, run `pnpm dev:search` instead of `pnpm dev`. It builds the site and copies the Pagefind index into `public/pagefind/` before starting Astro. Rerun it after editing posts to refresh search results.
 
-```sh
-npm run dev
+## Add or edit content
+
+Create a Markdown or MDX file in the appropriate collection. Use the slug as the filename, for example `content/blog/my-first-post.md` with `slug: my-first-post`.
+
+Every entry requires `title`, `date`, and `slug` in its frontmatter. The [collection schemas](src/content.config.js) define the remaining fields.
+
+| Directory | Additional fields | Default publication status |
+| --- | --- | --- |
+| [Blog](content/blog/) | Optional `tags`, `series`, and `seriesOrder` | Draft |
+| [Journal](content/journal/) | None | Draft |
+| [Projects](content/projects/) | Required `summary` and `liveProjectLink` | Published |
+
+The development server shows draft posts and journal entries. Set `isPublished: true` to include them in production. Set `isPublished: false` to hide a project from the projects page.
+
+## How the site works
+
+Astro 7 prerenders content pages and renders the homepage on demand on Vercel. React 19 powers interactive features such as search and recently viewed posts. Tailwind CSS 4 handles styling.
+
+```mermaid
+flowchart LR
+    subgraph Build
+        Content[Markdown and MDX] --> Pages[Blog, journal, and project pages]
+        Pages --> Index[Pagefind search index]
+    end
+    subgraph Runtime
+        Index --> Search[Search in the browser]
+        GitHub[GitHub API] --> Home[Homepage]
+        Pages -->|Blog post views| API[Views API]
+        API <--> Redis[(Redis)]
+    end
 ```
 
-Open [http://localhost:4321](http://localhost:4321) to view the site.
+- Set `GITHUB_TOKEN` for authenticated GitHub requests. To use sample activity locally, run `E2E_GITHUB_FIXTURE=true pnpm dev`.
+- Set `REDIS_URL` for post view counts and GitHub calendar caching. The view counter skips requests in development.
 
-## Available Commands
+## Checks and builds
 
-- `npm run dev` - Start Astro dev server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run Astro type checking
-- `npm test` - Run Vitest tests
-- `npm run test:watch` - Run tests in watch mode with UI
+| Command | Purpose |
+| --- | --- |
+| `pnpm lint` | Check Astro and TypeScript types |
+| `pnpm test` | Run Vitest once |
+| `pnpm test:watch` | Open the Vitest UI in watch mode |
+| `pnpm test:e2e` | Run Playwright browser tests |
+| `pnpm build` | Build the site for Vercel and generate the search index |
 
-## Project Structure
-
-```
-/
-├── content/           # Content collections (blog, projects, journal)
-│   ├── blog/         # Blog posts (Markdown/MDX)
-│   ├── projects/     # Project pages
-│   └── journal/      # Journal entries
-├── public/           # Static assets (fonts, images, etc.)
-├── src/
-│   ├── components/   # Astro and React components
-│   ├── data/         # Static data (timeline, etc.)
-│   ├── layouts/      # Astro layouts
-│   ├── pages/        # File-based routing
-│   └── styles/       # Global styles
-└── astro.config.mjs  # Astro configuration
-```
-
-## Content Management
-
-Content is managed through Astro content collections defined in `src/content.config.js`:
-
-- **blogPosts**: Blog articles with date, title, slug
-- **projects**: Portfolio projects with links and summaries
-- **journal**: Personal journal entries
-
-Add new content by creating Markdown/MDX files in the appropriate `content/` directory.
-
-## Deployment
-
-The site is configured for automatic deployment to Vercel. Push to the `main` branch to trigger a deployment.
-
-Custom redirects are configured in `vercel.json`.
+See [astro.config.mjs](astro.config.mjs) for integrations and [vercel.json](vercel.json) for redirects.
