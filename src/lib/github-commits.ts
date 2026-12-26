@@ -205,7 +205,29 @@ async function discoverActiveRepos(
         (repo): repo is RepositoryInfo => repo !== null && !repo.fork
       )
 
-    // Return top N repos
+    // The public event window can contain only PRs and stars despite recent commits.
+    if (repoDetails.length === 0 && limit > 0) {
+      const response = await fetch(
+        `https://api.github.com/users/${username}/repos?type=owner&sort=pushed&direction=desc&per_page=100`,
+        { headers: getGitHubHeaders() }
+      )
+      if (!response.ok) {
+        throw new GitHubApiError(
+          isRateLimitResponse(response)
+            ? 'GitHub API rate limit reached'
+            : 'Failed to list GitHub repositories',
+          response.status
+        )
+      }
+
+      const owned: Array<{ full_name: string; fork: boolean; private: boolean }> =
+        await response.json()
+      return owned
+        .filter(repo => !repo.fork && !repo.private)
+        .slice(0, limit)
+        .map(repo => repo.full_name)
+    }
+
     return repoDetails.slice(0, limit).map((repo) => repo.name)
   } catch (err) {
     if (throwOnApiError) {
