@@ -1,70 +1,75 @@
 # andrewusher.dev
 
-Personal portfolio and blog site built with Astro and React.
+This is the source for [andrewusher.dev](https://andrewusher.dev), where I write about software development, keep a journal, and share my projects. The homepage also shows my recent GitHub commits.
 
-## Tech Stack
+You can search the [blog](https://andrewusher.dev/blog), browse by tag or date, follow a series, or subscribe via [RSS](https://andrewusher.dev/rss.xml).
 
-- **Framework**: Astro 6
-- **UI**: React 19 with Astro integration
-- **Styling**: TailwindCSS v4
-- **Content**: Markdown/MDX with content collections
-- **Deployment**: Vercel
+## Run locally
 
-## Development
-
-Install dependencies:
+Use Node.js 24.19.0 or newer and pnpm 12.21.0, as specified in [package.json](package.json).
 
 ```sh
-npm install
+pnpm install
+pnpm dev
 ```
 
-Start the development server:
+Open [localhost:4321](http://localhost:4321).
 
-```sh
-npm run dev
+If you're working on search, start the server with `pnpm dev:search`. It builds the site and copies the Pagefind index to `public/pagefind/` before starting Astro. The index doesn't update as you write, so rerun the command to pick up edits.
+
+## Add or edit content
+
+Add a Markdown or MDX file to one of the directories below. Match the filename to the slug. For example, here's the frontmatter for `content/blog/my-first-post.md`.
+
+```yaml
+---
+title: My first post
+date: 2026-01-15
+slug: my-first-post
+---
 ```
 
-Open [http://localhost:4321](http://localhost:4321) to view the site.
+All three [collections](src/content.config.js) require these fields.
 
-## Available Commands
+| Directory | Additional fields | Default status |
+| --- | --- | --- |
+| [Blog](content/blog/) | Optional `tags`, `series`, and `seriesOrder` | Draft |
+| [Journal](content/journal/) | None | Draft |
+| [Projects](content/projects/) | Required `summary` and `liveProjectLink` | Published |
 
-- `npm run dev` - Start Astro dev server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run Astro type checking
-- `npm test` - Run Vitest tests
-- `npm run test:watch` - Run tests in watch mode with UI
+You can preview draft posts and journal entries locally. When you're ready to publish, add `isPublished: true` to the frontmatter. Projects are public by default. Use `isPublished: false` to hide one from the projects page.
 
-## Project Structure
+## How the site works
 
+Astro 7 builds the blog, journal, and projects pages ahead of time. Vercel renders the homepage on demand so it can show recent commits without a rebuild.
+
+I use React 19 for search and the list of recently viewed posts, and Tailwind CSS 4 for styling.
+
+```mermaid
+flowchart LR
+    subgraph Build
+        Content[Markdown and MDX] --> Pages[Blog, journal, and project pages]
+        Pages --> Index[Pagefind search index]
+    end
+    subgraph Runtime
+        Index --> Search[Search in the browser]
+        GitHub[GitHub API] --> Home[Homepage]
+        Pages -->|Blog post views| API[Views API]
+        API <--> Redis[(Redis)]
+    end
 ```
-/
-├── content/           # Content collections (blog, projects, journal)
-│   ├── blog/         # Blog posts (Markdown/MDX)
-│   ├── projects/     # Project pages
-│   └── journal/      # Journal entries
-├── public/           # Static assets (fonts, images, etc.)
-├── src/
-│   ├── components/   # Astro and React components
-│   ├── data/         # Static data (timeline, etc.)
-│   ├── layouts/      # Astro layouts
-│   ├── pages/        # File-based routing
-│   └── styles/       # Global styles
-└── astro.config.mjs  # Astro configuration
-```
 
-## Content Management
+- Set `GITHUB_TOKEN` for authenticated GitHub requests. To use sample activity locally, run `E2E_GITHUB_FIXTURE=true pnpm dev`.
+- Set `REDIS_URL` for post view counts and GitHub calendar caching. The view counter skips requests in development.
 
-Content is managed through Astro content collections defined in `src/content.config.js`:
+## Checks and builds
 
-- **blogPosts**: Blog articles with date, title, slug
-- **projects**: Portfolio projects with links and summaries
-- **journal**: Personal journal entries
+| Command | Purpose |
+| --- | --- |
+| `pnpm lint` | Check Astro and TypeScript types |
+| `pnpm test` | Run Vitest once |
+| `pnpm test:watch` | Open the Vitest UI in watch mode |
+| `pnpm test:e2e` | Run Playwright browser tests |
+| `pnpm build` | Build the site for Vercel and generate the search index |
 
-Add new content by creating Markdown/MDX files in the appropriate `content/` directory.
-
-## Deployment
-
-The site is configured for automatic deployment to Vercel. Push to the `main` branch to trigger a deployment.
-
-Custom redirects are configured in `vercel.json`.
+See [astro.config.mjs](astro.config.mjs) for integrations and [vercel.json](vercel.json) for redirects.
