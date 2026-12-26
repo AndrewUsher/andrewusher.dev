@@ -4,6 +4,8 @@ This is the source for [andrewusher.dev](https://andrewusher.dev), where I write
 
 You can search the [blog](https://andrewusher.dev/blog), browse by tag or date, follow a series, or subscribe via [RSS](https://andrewusher.dev/rss.xml).
 
+Select **Bookmark** on a blog post or post card to save it in this browser. While you have saved posts, the header and footer link to your [bookmarks](https://andrewusher.dev/bookmarks), where you can remove posts or export your reading list as Markdown.
+
 ## Run locally
 
 Use Node.js 24.19.0 or newer and pnpm 12.21.0, as specified in [package.json](package.json).
@@ -43,7 +45,7 @@ You can preview draft posts and journal entries locally. When you're ready to pu
 
 Astro 7 builds the blog, journal, and projects pages ahead of time. Vercel renders the homepage on demand so it can show recent commits without a rebuild.
 
-I use React 19 for search and the list of recently viewed posts, and Tailwind CSS 4 for styling.
+I use React 19 for search, bookmarks, and the list of recently viewed posts, and Tailwind CSS 4 for styling.
 
 ```mermaid
 flowchart LR

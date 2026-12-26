@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { BookmarkLink } from './Bookmarks'
 import ThemeSwitcher from './ThemeSwitcher.tsx'
 ---
 
@@ -18,6 +19,7 @@ import ThemeSwitcher from './ThemeSwitcher.tsx'
         <a href="/contact" class="hover:opacity-75"> Office Hours </a>
         <a href="/projects" class="hover:opacity-75"> Projects </a>
         <a href="/uses" class="hover:opacity-75"> Uses </a>
+        <BookmarkLink client:load footer />
       </nav>
 
       <div class="mt-8 flex justify-center space-x-6">
