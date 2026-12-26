@@ -55,7 +55,8 @@ const config: PlaywrightTestConfig = {
     },
   ],
   webServer: {
-    command: 'pnpm dev',
+    command: 'pnpm dev --ignore-lock',
+    env: { E2E_GITHUB_FIXTURE: 'true' },
     port: 4321,
     reuseExistingServer: !process.env.CI,
   },

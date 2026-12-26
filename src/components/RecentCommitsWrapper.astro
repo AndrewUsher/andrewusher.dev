@@ -8,15 +8,40 @@ import {
 
 const GITHUB_USERNAME = 'AndrewUsher'
 
-// Fetch commits from all active repos (defaults: 5 repos, 5 commits each, max 25 total)
-const [commits, calendar] = await Promise.all([
-  fetchRecentCommits(GITHUB_USERNAME),
-  getCommitCalendar(GITHUB_USERNAME).catch((error: unknown) => {
-    console.error('Unable to fetch homepage commit calendar:', error)
-    return null
-  }),
-])
+async function loadActivity() {
+  if (import.meta.env.DEV && process.env.E2E_GITHUB_FIXTURE === 'true') {
+    const day = '2026-01-01'
+    const repo = 'andrewusher.dev'
+    const repoUrl = `https://github.com/${GITHUB_USERNAME}/${repo}`
+    const sha = 'abc1234'
+    return {
+      commits: [{
+        sha,
+        repo,
+        repoUrl,
+        commitUrl: `${repoUrl}/commit/${sha}`,
+        message: 'test: render sample activity',
+        date: `${day}T12:00:00Z`,
+      }],
+      calendar: {
+        days: { [day]: 1 },
+        total: 1,
+        range: { start: '2025-01-01', end: day },
+      },
+    }
+  }
 
+  const [commits, calendar] = await Promise.all([
+    fetchRecentCommits(GITHUB_USERNAME),
+    getCommitCalendar(GITHUB_USERNAME).catch((error: unknown) => {
+      console.error('Unable to fetch homepage commit calendar:', error)
+      return null
+    }),
+  ])
+  return { commits, calendar }
+}
+
+const { commits, calendar } = await loadActivity()
 const error = commits.length === 0 ? 'No recent commits found' : null
 ---
 
