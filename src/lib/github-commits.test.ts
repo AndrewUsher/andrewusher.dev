@@ -78,11 +78,29 @@ describe('github-commits', () => {
       expect(commits.length).toBeLessThanOrEqual(3)
     })
 
+    test('finds calendar and recent commits when public events contain no pushes', async () => {
+      server.use(
+        http.get('https://api.github.com/users/:username/events/public', () =>
+          HttpResponse.json([{ type: 'PullRequestEvent' }, { type: 'WatchEvent' }])
+        ),
+        http.get('https://api.github.com/users/:username/repos', () =>
+          HttpResponse.json([
+            { full_name: 'TestUser/repo2', fork: true, private: false },
+            { full_name: 'TestUser/repo1', fork: false, private: false },
+          ])
+        )
+      )
+
+      expect((await getCommitCalendar('TestUser')).total).toBe(5)
+      expect(await fetchRecentCommits('TestUser')).toHaveLength(5)
+    })
+
     test('returns empty array when no repositories found', async () => {
       server.use(
         http.get('https://api.github.com/users/:username/events/public', () => {
           return HttpResponse.json([])
-        })
+        }),
+        http.get('https://api.github.com/users/:username/repos', () => HttpResponse.json([]))
       )
 
       const commits = await fetchRecentCommits('EmptyUser')

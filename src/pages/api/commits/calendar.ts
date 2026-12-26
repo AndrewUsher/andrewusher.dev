@@ -44,7 +44,7 @@ export const GET: APIRoute = async ({ url }) => {
     )
   }
 
-  const cacheKey = `commits:calendar:${username}:v1`
+  const cacheKey = `commits:calendar:${username}:v2`
   const cached = await readCachedCalendar(cacheKey)
   if (cached) {
     return new Response(cached, {
