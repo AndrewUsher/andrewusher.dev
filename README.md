@@ -1,6 +1,8 @@
 # andrewusher.dev
 
-[Andrew Usher’s personal site](https://andrewusher.dev) brings together his technical blog, journal, projects, and recent GitHub activity. Readers can search posts, browse by tag or date, follow a series, or subscribe via [RSS](https://andrewusher.dev/rss.xml).
+This is the source for [andrewusher.dev](https://andrewusher.dev), where I write about software development, keep a journal, and share my projects. The homepage also shows my recent GitHub commits.
+
+You can search the [blog](https://andrewusher.dev/blog), browse by tag or date, follow a series, or subscribe via [RSS](https://andrewusher.dev/rss.xml).
 
 ## Run locally
 
@@ -11,25 +13,37 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:4321](http://localhost:4321). To test search, run `pnpm dev:search` instead of `pnpm dev`. It builds the site and copies the Pagefind index into `public/pagefind/` before starting Astro. Rerun it after editing posts to refresh search results.
+Open [localhost:4321](http://localhost:4321).
+
+If you're working on search, start the server with `pnpm dev:search`. It builds the site and copies the Pagefind index to `public/pagefind/` before starting Astro. The index doesn't update as you write, so rerun the command to pick up edits.
 
 ## Add or edit content
 
-Create a Markdown or MDX file in the appropriate collection. Use the slug as the filename, for example `content/blog/my-first-post.md` with `slug: my-first-post`.
+Add a Markdown or MDX file to one of the directories below. Match the filename to the slug. For example, here's the frontmatter for `content/blog/my-first-post.md`.
 
-Every entry requires `title`, `date`, and `slug` in its frontmatter. The [collection schemas](src/content.config.js) define the remaining fields.
+```yaml
+---
+title: My first post
+date: 2026-01-15
+slug: my-first-post
+---
+```
 
-| Directory | Additional fields | Default publication status |
+All three [collections](src/content.config.js) require these fields.
+
+| Directory | Additional fields | Default status |
 | --- | --- | --- |
 | [Blog](content/blog/) | Optional `tags`, `series`, and `seriesOrder` | Draft |
 | [Journal](content/journal/) | None | Draft |
 | [Projects](content/projects/) | Required `summary` and `liveProjectLink` | Published |
 
-The development server shows draft posts and journal entries. Set `isPublished: true` to include them in production. Set `isPublished: false` to hide a project from the projects page.
+You can preview draft posts and journal entries locally. When you're ready to publish, add `isPublished: true` to the frontmatter. Projects are public by default. Use `isPublished: false` to hide one from the projects page.
 
 ## How the site works
 
-Astro 7 prerenders content pages and renders the homepage on demand on Vercel. React 19 powers interactive features such as search and recently viewed posts. Tailwind CSS 4 handles styling.
+Astro 7 builds the blog, journal, and projects pages ahead of time. Vercel renders the homepage on demand so it can show recent commits without a rebuild.
+
+I use React 19 for search and the list of recently viewed posts, and Tailwind CSS 4 for styling.
 
 ```mermaid
 flowchart LR
