@@ -1,4 +1,5 @@
 ---
+import { BookmarkLink } from './Bookmarks'
 import NavLink from './NavLink.astro'
 import SearchDropdown from './SearchDropdown'
 ---
@@ -25,9 +26,10 @@ import SearchDropdown from './SearchDropdown'
       >
         Resume
       </a>
+      <BookmarkLink client:load />
       <SearchDropdown client:load />
     </nav>
-    <nav class="mt-6 flex items-center lg:hidden">
+    <nav class="mt-6 flex flex-wrap items-center justify-center lg:hidden [&>a]:ml-3 [&>a:first-child]:ml-0">
       <NavLink href="/blog">Blog</NavLink>
       <NavLink href="/contact">Contact Me</NavLink>
       <a
@@ -37,6 +39,7 @@ import SearchDropdown from './SearchDropdown'
       >
         Resume
       </a>
+      <BookmarkLink client:load />
       <SearchDropdown client:load />
     </nav>
   </div>

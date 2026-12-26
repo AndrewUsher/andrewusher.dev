@@ -16,14 +16,14 @@ export function useRecentlyViewed() {
   const [posts, setPosts] = useState<RecentlyViewedPost[]>([])
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored) {
-      try {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY)
+      if (stored) {
         const parsed = JSON.parse(stored) as RecentlyViewedPost[]
         setPosts(parsed)
-      } catch {
-        setPosts([])
       }
+    } catch {
+      setPosts([])
     }
   }, [])
 
@@ -36,7 +36,11 @@ export function useRecentlyViewed() {
     setPosts((current) => {
       const filtered = current.filter((p) => p.slug !== post.slug)
       const updated = [newPost, ...filtered].slice(0, MAX_POSTS)
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+      } catch {
+        // Keep history in memory when storage is unavailable.
+      }
       return updated
     })
   }, [])
@@ -50,7 +54,11 @@ export function useRecentlyViewed() {
 
   const clearHistory = () => {
     setPosts([])
-    localStorage.removeItem(STORAGE_KEY)
+    try {
+      localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      // History was cleared in memory.
+    }
   }
 
   return {
