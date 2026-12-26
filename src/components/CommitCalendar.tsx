@@ -256,6 +256,8 @@ export default function CommitCalendar({
                     width={weekCount * CELL_STEP}
                   >
                     {cells.map((cell) => {
+                      const dateLabel = dateFormatter.format(new Date(`${cell.date}T00:00:00Z`))
+                      const countLabel = formatCount(cell.count)
                       const tabIndex =
                         selectedDate === cell.date ||
                         (!selectedDate && firstInRange === cell.date)
@@ -264,7 +266,7 @@ export default function CommitCalendar({
                       return (
                         <rect
                           aria-hidden={!cell.inRange}
-                          aria-label={`${dateFormatter.format(new Date(`${cell.date}T00:00:00Z`))}: ${formatCount(cell.count)}`}
+                          aria-label={`${dateLabel}: ${countLabel}`}
                           aria-pressed={selectedDate === cell.date}
                           className={`commit-calendar-cell commit-calendar-level-${getLevel(cell.count, maxCount)}${cell.inRange ? '' : ' commit-calendar-outside'}`}
                           key={cell.date}
@@ -286,9 +288,7 @@ export default function CommitCalendar({
                           width={CELL_SIZE}
                           height={CELL_SIZE}
                         >
-                          <title>
-                            {dateFormatter.format(new Date(`${cell.date}T00:00:00Z`))} — {formatCount(cell.count)}
-                          </title>
+                          <title>{`${dateLabel} — ${countLabel}`}</title>
                         </rect>
                       )
                     })}
