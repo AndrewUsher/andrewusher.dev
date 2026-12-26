@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content'
+import { BookmarkList } from '../components/Bookmarks'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+export const prerender = true
+
+const catalog = (await getCollection('blogPosts'))
+  .filter(post => import.meta.env.DEV || post.data.isPublished)
+  .map(({ data }) => ({ slug: data.slug, title: data.title }))
+---
+
+<BaseLayout title="Bookmarks" noindex>
+  <main class="mx-auto max-w-screen-xl p-8 dark:text-white">
+    <h1 class="mb-2 text-4xl font-bold">Bookmarks</h1>
+    <p class="mb-6 text-slate-700 dark:text-slate-300">Your reading list is stored in this browser.</p>
+    <BookmarkList catalog={catalog} client:load />
+  </main>
+</BaseLayout>

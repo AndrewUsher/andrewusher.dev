@@ -1,3 +1,4 @@
+import { BookmarkButton } from './Bookmarks'
 import dayjs from 'dayjs'
 import { formatRelativeTime } from '../lib/formatRelativeTime'
 import type { RecentlyViewedPost } from '../hooks/useRecentlyViewed'
@@ -19,6 +20,9 @@ export function RecentlyViewedCard({ post }: Props) {
           {post.title}
         </a>
       </h3>
+      <div className="mb-2 dark:text-white">
+        <BookmarkButton slug={post.slug} title={post.title} />
+      </div>
 
       <div className="dark:text-slate-400 flex flex-col gap-1 text-sm text-slate-600">
         <div className="flex items-center gap-2">

@@ -19,15 +19,23 @@ export default function ThemeSwitcher() {
 
   useEffect(() => {
     setMounted(true)
-    const savedTheme = localStorage.getItem(STORAGE_KEY) as Theme | null
-    const initialTheme = savedTheme ?? DEFAULT_THEME
+    let initialTheme: Theme = DEFAULT_THEME
+    try {
+      initialTheme = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? DEFAULT_THEME
+    } catch {
+      // Use the default when browser storage is blocked.
+    }
     setTheme(initialTheme)
     document.documentElement.setAttribute('data-shiki-theme', initialTheme)
   }, [])
 
   const handleThemeChange = (newTheme: Theme) => {
     setTheme(newTheme)
-    localStorage.setItem(STORAGE_KEY, newTheme)
+    try {
+      localStorage.setItem(STORAGE_KEY, newTheme)
+    } catch {
+      // Still apply the theme to this page.
+    }
     document.documentElement.setAttribute('data-shiki-theme', newTheme)
   }
 
