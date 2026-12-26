@@ -1,6 +1,30 @@
 import { readFile } from 'node:fs/promises'
 import { test, expect } from './coverage'
 
+test('shows header and footer links only while posts are bookmarked', async ({
+  page,
+}) => {
+  await page.goto('/blog')
+  const button = page.locator('main article').first().getByRole('button')
+  const links = page.locator(
+    'header a[href="/bookmarks"], footer a[href="/bookmarks"]',
+  )
+  await expect(button).toBeEnabled()
+  await expect(links).toHaveCount(0)
+
+  await button.click()
+  await expect(
+    page.locator('header').getByRole('link', { name: 'Bookmarks (1)' }),
+  ).toBeVisible()
+  const footerLink = page
+    .locator('footer')
+    .getByRole('link', { name: 'Bookmarks' })
+  await expect(footerLink).toHaveAttribute('href', '/bookmarks')
+  await footerLink.click()
+  await page.getByRole('button', { name: /^Remove / }).click()
+  await expect(links).toHaveCount(0)
+})
+
 test('saves from cards and articles, exports, removes and clears bookmarks', async ({
   page,
 }) => {
@@ -32,6 +56,9 @@ test('saves from cards and articles, exports, removes and clears bookmarks', asy
   await page.getByRole('link', { name: 'Bookmarks (2)' }).click()
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByText('Clear all').click()
+  await expect(
+    page.locator('header a[href="/bookmarks"], footer a[href="/bookmarks"]'),
+  ).toHaveCount(0)
   await expect(page.getByText(/No bookmarks yet/)).toBeVisible()
 })
 
@@ -103,5 +130,7 @@ test('shows the current post title and synchronizes removals across tabs', async
   await list.goto('/bookmarks')
   await expect(list.locator('main li a')).toHaveText(title)
   await list.getByRole('button', { name: /^Remove / }).click()
-  await expect(page.getByRole('link', { name: 'Bookmarks (0)' })).toBeVisible()
+  await expect(
+    page.locator('header a[href="/bookmarks"], footer a[href="/bookmarks"]'),
+  ).toHaveCount(0)
 })

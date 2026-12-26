@@ -22,8 +22,22 @@ export function BookmarkButton({ slug, title }: Bookmark) {
   )
 }
 
-export function BookmarkLink() {
+interface BookmarkLinkProps {
+  footer?: boolean
+}
+
+export function BookmarkLink({ footer = false }: BookmarkLinkProps) {
   const { posts, temporary } = useBookmarks()
+  if (!posts.length) return <></>
+
+  if (footer) {
+    return (
+      <a href="/bookmarks" className="col-span-full hover:opacity-75">
+        Bookmarks
+      </a>
+    )
+  }
+
   return (
     <>
       <a
