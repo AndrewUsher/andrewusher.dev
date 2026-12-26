@@ -5,8 +5,8 @@ This file provides guidance for agentic coding assistants working in this reposi
 ## Commands
 
 **Development:**
-- `npm run dev` - Start Astro dev server (default port 3000)
-- `npm run build` - Build for production (outputs to `./build`)
+- `npm run dev` - Start Astro dev server (default port 4321)
+- `npm run build` - Build for production (client output in `./dist/client`)
 - `npm run preview` - Preview production build
 - `npm run lint` - Run Astro type checking
 
@@ -14,7 +14,7 @@ This file provides guidance for agentic coding assistants working in this reposi
 - `npm test` - Run all Vitest tests
 - `npm run test:watch` - Run tests in watch mode with UI
 - `vitest run <test-file>` - Run a specific test file (e.g., `vitest run src/lib/github-commits.test.ts`)
-- `npx playwright test` - Run e2e tests (requires dev server at localhost:3000)
+- `npx playwright test` - Run e2e tests (starts Astro on port 4321 with GitHub activity fixtures. Reusing an existing local server keeps its data settings)
 
 **Important:** Always run `npm run lint` after making changes to verify type correctness.
 
