@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>['data']
+}
+
+const { project } = Astro.props
+const isRepository = new URL(project.liveProjectLink).hostname === 'github.com'
+---
+<a
+  href={project.liveProjectLink}
+  target="_blank"
+  rel="noreferrer"
+  class="inline-block py-2 font-medium text-sky-700 underline underline-offset-4 hover:decoration-2 focus-visible:outline-offset-4 dark:text-sky-300"
+>
+  {isRepository ? 'View on GitHub' : 'Visit site'}
+  <span class="sr-only"> for {project.title} (opens in a new tab)</span>
+  <span aria-hidden="true">↗</span>
+</a>

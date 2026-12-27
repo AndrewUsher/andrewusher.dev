@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <rect width="1280" height="800" fill="#316b78"/>
+  <rect x="60" y="110" width="1160" height="580" rx="28" fill="#101923"/>
+  <circle cx="118" cy="165" r="15" fill="#ff7069"/>
+  <circle cx="166" cy="165" r="15" fill="#ffc455"/>
+  <circle cx="214" cy="165" r="15" fill="#52dc90"/>
+  <g font-family="monospace" font-size="58" fill="#fff">
+    <text x="110" y="308"><tspan fill="#52dc90">$</tspan> mac-simple-setup list</text>
+    <text x="110" y="453"><tspan fill="#52dc90">$</tspan> mac-simple-setup use app</text>
+    <text x="110" y="560" fill="#9bc7e8">install Figma.app...</text>
+  </g>
+</svg>

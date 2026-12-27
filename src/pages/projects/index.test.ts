@@ -59,7 +59,7 @@ describe('projects/index.astro', () => {
     const articles = document.querySelectorAll('article')
     expect(articles).toHaveLength(2)
 
-    const titles = document.querySelectorAll('article h3')
+    const titles = document.querySelectorAll('article h2')
     expect(titles[0]?.textContent?.trim()).toBe('Toolzy')
     expect(titles[1]?.textContent?.trim()).toBe('Dotfiles')
   })
@@ -69,12 +69,17 @@ describe('projects/index.astro', () => {
 
     const { document } = await renderAstroComponentWithReact(ProjectsIndex)
 
-    const links = document.querySelectorAll('article h3 a')
-    expect(links[0]).toHaveAttribute('href', 'https://toolzy.vercel.app/')
-    expect(links[0]).toHaveAttribute('target', '_blank')
-    expect(links[0]).toHaveAttribute('rel', 'noreferrer')
+    const links = document.querySelectorAll('article h2 a')
+    expect(links[0]).toHaveAttribute('href', '/projects/toolzy')
+    expect(links[0]).not.toHaveAttribute('target')
+    expect(links[1]).toHaveAttribute('href', '/projects/dotfiles')
+    expect(document.querySelector('article img')).toBeNull()
 
-    expect(links[1]).toHaveAttribute(
+    const external = document.querySelectorAll('article a[target="_blank"]')
+    expect(external[0]).toHaveAttribute('href', 'https://toolzy.vercel.app/')
+    expect(external[0]).toHaveAttribute('rel', 'noreferrer')
+    expect(external[1]?.textContent).toContain('View on GitHub')
+    expect(external[1]).toHaveAttribute(
       'href',
       'https://github.com/andrewusher/dotfiles'
     )

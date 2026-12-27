@@ -58,7 +58,17 @@ export const GET: APIRoute = async () => {
     })
   })
 
-  // The project collection is presented on its index page; it has no detail routes.
+  const projects = await getCollection('projects')
+  for (const { data } of projects) {
+    if (data.isPublished) {
+      sitemapUrls.push({
+        url: `/projects/${data.slug}`,
+        changefreq: 'monthly',
+        priority: 0.6,
+      })
+    }
+  }
+
   // Use the same tag slugger as the generated tag pages to avoid dead sitemap URLs.
   const tags = await getAllTags()
   tags.forEach(({ name }) => {

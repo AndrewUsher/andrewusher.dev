@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ProjectsGrid } from './ProjectsGrid.tsx';
+import ProjectsGrid from './ProjectsGrid.astro';
 
 const publishedProjects = await getCollection('projects', ({ data }) => {
   return data.isPublished;
@@ -12,4 +12,4 @@ const recentProjects = publishedProjects
 ---
 
 <h2 class="text-2xl font-bold md:text-4xl mb-8">Recent Projects</h2>
-<ProjectsGrid projects={recentProjects} />
+<ProjectsGrid heading="h3" projects={recentProjects} />

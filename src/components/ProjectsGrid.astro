@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import ProjectLink from './ProjectLink.astro'
+
+interface Props {
+  projects: CollectionEntry<'projects'>[]
+  heading?: 'h2' | 'h3'
+}
+
+const { projects, heading: Heading = 'h2' } = Astro.props
+---
+<div class="space-y-10">
+  {projects.map(({ data }) => (
+    <article class="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+      {data.mainImage && (
+        <Image
+          {...data.mainImage}
+          widths={[320, 640, 960]}
+          sizes="(min-width: 768px) 18rem, 100vw"
+          class="h-auto w-full rounded-lg ring-1 ring-slate-500/20 md:w-72"
+        />
+      )}
+      <div class="max-w-prose">
+        <Heading class="mb-2 text-2xl font-semibold tracking-tight dark:text-white">
+          <a href={`/projects/${data.slug}`} class="hover:underline focus-visible:outline-offset-4">
+            {data.title}
+          </a>
+        </Heading>
+        <p class="text-lg leading-7 dark:text-slate-300">{data.summary}</p>
+        <ProjectLink project={data} />
+      </div>
+    </article>
+  ))}
+</div>
