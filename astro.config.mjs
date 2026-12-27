@@ -15,6 +15,8 @@ import sentry from '@sentry/astro'
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
+  // Storage-blocking tests otherwise trigger the toolbar error overlay in other tabs.
+  devToolbar: { enabled: process.env.E2E_GITHUB_FIXTURE !== 'true' },
   site: process.env.VERCEL
     ? 'https://andrewusher.dev'
     : 'http://localhost:4321',

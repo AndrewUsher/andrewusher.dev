@@ -20,9 +20,13 @@ const projects = defineCollection({
     pattern: ['**/*.md', '**/*.mdx'],
     base: './content/projects',
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     date: z.coerce.date(),
     isPublished: z.boolean().default(true),
+    mainImage: z.object({
+      src: image(),
+      alt: z.string().trim().min(1),
+    }).optional(),
     liveProjectLink: z.string().url(),
     slug: z.string(),
     summary: z.string(),

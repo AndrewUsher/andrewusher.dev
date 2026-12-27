@@ -2,9 +2,11 @@
 import { BookmarkLink } from './Bookmarks'
 import NavLink from './NavLink.astro'
 import SearchDropdown from './SearchDropdown'
+
+const SiteTitle = Astro.url.pathname === '/' ? 'h1' : 'div'
 ---
 
-<header class="bg-white dark:bg-neutral-900" transition:persist>
+<header class="bg-white dark:bg-neutral-900" transition:persist={`header-${SiteTitle}`}>
   <div
     class="top-0 h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600"
   >
@@ -13,9 +15,9 @@ import SearchDropdown from './SearchDropdown'
   <div
     class="mx-auto flex max-w-screen-xl flex-col items-center justify-between p-8 lg:flex-row"
   >
-    <h1 class="text-4xl font-bold dark:text-white">
+    <SiteTitle class="text-4xl font-bold dark:text-white">
       <a href="/">Andrew Usher</a>
-    </h1>
+    </SiteTitle>
     <nav class="hidden items-center justify-between lg:flex">
       <NavLink href="/about">About Me</NavLink>
       <NavLink href="/blog">Blog</NavLink>

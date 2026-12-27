@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection, render } from 'astro:content'
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+import ProjectLink from '../../components/ProjectLink.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+export const prerender = true
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects')
+  return projects
+    .filter(({ data }) => data.isPublished)
+    .map(project => ({ params: { slug: project.data.slug }, props: { project } }))
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { project } = Astro.props
+const { title, summary, date, mainImage } = project.data
+const Content = project.body?.trim() ? (await render(project)).Content : null
+---
+<BaseLayout title={`${title} - Andrew Usher`} description={summary} {...(mainImage && { image: mainImage.src.src })}>
+  <main class="mx-auto max-w-4xl px-6 py-10">
+    <a href="/projects" class="text-sky-700 underline underline-offset-4 focus-visible:outline-offset-4 dark:text-sky-300">Back to projects</a>
+    <article class="mt-8">
+      <h1 class="text-4xl font-bold tracking-tight md:text-5xl">{title}</h1>
+      <p class="mt-4 text-xl leading-8">{summary}</p>
+      <div class="my-4 flex flex-wrap items-center gap-x-6">
+        <time datetime={date.toISOString().slice(0, 10)}>
+          {date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+        </time>
+        <ProjectLink project={project.data} />
+      </div>
+      {mainImage && (
+        <Image
+          {...mainImage}
+          widths={[480, 960, 1280]}
+          sizes="(min-width: 896px) 848px, 100vw"
+          class="mb-10 h-auto w-full rounded-lg ring-1 ring-slate-500/20"
+          loading="eager"
+        />
+      )}
+      {Content && (
+        <div class="prose mx-auto dark:prose-invert lg:prose-xl prose-img:h-auto prose-img:rounded-lg">
+          <Content />
+        </div>
+      )}
+    </article>
+  </main>
+</BaseLayout>
