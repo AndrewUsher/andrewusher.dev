@@ -14,12 +14,17 @@ const { projects, heading: Heading = 'h2' } = Astro.props
   {projects.map(({ data }) => (
     <article class="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
       {data.mainImage && (
-        <Image
-          {...data.mainImage}
-          widths={[320, 640, 960]}
-          sizes="(min-width: 768px) 18rem, 100vw"
-          class="h-auto w-full rounded-lg ring-1 ring-slate-500/20 md:w-72"
-        />
+        <div class="shrink-0 md:w-72">
+          <Image
+            {...data.mainImage}
+            widths={[320, 640, 960]}
+            sizes="(min-width: 768px) 18rem, 100vw"
+            class:list={[
+              'mx-auto h-auto rounded-lg ring-1 ring-slate-500/20',
+              data.mainImage.src.height > data.mainImage.src.width ? 'max-h-72 w-auto' : 'w-full',
+            ]}
+          />
+        </div>
       )}
       <div class="max-w-prose">
         <Heading class="mb-2 text-2xl font-semibold tracking-tight dark:text-white">

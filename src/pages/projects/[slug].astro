@@ -36,7 +36,10 @@ const Content = project.body?.trim() ? (await render(project)).Content : null
           {...mainImage}
           widths={[480, 960, 1280]}
           sizes="(min-width: 896px) 848px, 100vw"
-          class="mb-10 h-auto w-full rounded-lg ring-1 ring-slate-500/20"
+          class:list={[
+            'mx-auto mb-10 h-auto rounded-lg ring-1 ring-slate-500/20',
+            mainImage.src.height > mainImage.src.width ? 'max-h-[80svh] w-auto' : 'w-full',
+          ]}
           loading="eager"
         />
       )}
