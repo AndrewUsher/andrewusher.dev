@@ -5,7 +5,7 @@ slug: 'qrgen'
 summary: Turn a web address into a QR code you can scan with a phone.
 title: QRGen
 mainImage:
-  src: ./images/qrgen.png
+  src: ./images/qr-gen/qrgen.png
   alt: QRGen displaying a QR code for andrewusher.dev beneath the URL field
 ---
 

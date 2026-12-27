@@ -5,7 +5,7 @@ slug: 'doglia'
 summary: Browse dog breeds by name and open a gallery of photos for each breed.
 title: Doglia
 mainImage:
-  src: ./images/doglia.png
+  src: ./images/doglia/doglia.png
   alt: Six beagle photos in the Doglia breed gallery
 ---
 

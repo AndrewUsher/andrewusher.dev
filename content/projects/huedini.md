@@ -5,7 +5,7 @@ slug: huedini
 title: Huedini
 summary: A color playground for exploring palettes, making gradients, and testing your eye with color games.
 mainImage:
-  src: ./images/huedini.png
+  src: ./images/huedini/huedini.png
   alt: Huedini showing the blue color 336699 with format and copy controls
 ---
 
@@ -17,12 +17,12 @@ A designer might send me a hex code, but I might want to adjust its lightness in
 
 The same idea carries over to sharing. [Open this rose color](https://huedini.andrewusher.dev/#d94d70) and choose Palette. The complementary swatch sits across the color wheel, while the tints below it show what happens as you mix in white.
 
-![Huedini pairing rose with turquoise above a scale of lighter rose tints](./images/palette.png)
+![Huedini pairing rose with turquoise above a scale of lighter rose tints](./images/huedini/palette.png)
 
 ## Taking the color with you
 
 Switch to Export and the same rose becomes the first stop of a gradient. With black as the second stop and the angle set to 135 degrees, you can compare the preview directly with the CSS below it.
 
-![Rose fading to black at 135 degrees, with the CSS and two PNG download sizes](./images/export.png)
+![Rose fading to black at 135 degrees, with the CSS and two PNG download sizes](./images/huedini/export.png)
 
 The two outputs serve different purposes. I can paste the CSS into a responsive component or download a fixed-size image for a phone wallpaper.

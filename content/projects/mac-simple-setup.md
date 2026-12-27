@@ -5,7 +5,7 @@ slug: 'mac-simple-setup'
 summary: A command-line tool that checks which apps are already on a Mac and installs the missing ones with Homebrew.
 title: Mac Simple Setup
 mainImage:
-  src: ./images/mac.svg
+  src: ./images/mac-simple-setup/mac.svg
   alt: Terminal illustration showing the list and use app commands followed by a Figma installation
 ---
 

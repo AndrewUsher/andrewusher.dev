@@ -5,7 +5,7 @@ slug: 'mortypedia'
 summary: A Rick and Morty reference site for exploring characters, locations, and episodes.
 title: Mortypedia
 mainImage:
-  src: ./images/morty.png
+  src: ./images/mortypedia/morty.png
   alt: Mortypedia home screen with Characters, Locations, and Episodes navigation
 ---
 

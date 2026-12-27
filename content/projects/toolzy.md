@@ -5,7 +5,7 @@ slug: 'toolzy'
 summary: A Remix prototype for a collection of calculators and color converters.
 title: Toolzy
 mainImage:
-  src: ./images/toolzy.png
+  src: ./images/toolzy/toolzy.png
   alt: Toolzy welcome page with a green header and a description of the planned utilities
 ---
 

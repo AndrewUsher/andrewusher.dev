@@ -5,7 +5,7 @@ slug: 'az'
 summary: I worked on the AutoZone storefront redesign and led a team focused on page speed and search visibility.
 title: AutoZone B2C Site
 mainImage:
-  src: ./images/autozone.png
+  src: ./images/autozone-b2c-site/autozone.png
   alt: AutoZone mobile homepage with parts search, vehicle and store selection, and an STP oil filter offer
 ---
 
