@@ -288,13 +288,13 @@ html {
   /* Blog layout with floating TOC */
   .blog-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
   @media (min-width: 1024px) {
     .blog-layout {
-      grid-template-columns: 1fr 250px;
+      grid-template-columns: minmax(0, 1fr) 250px;
     }
   }
 
