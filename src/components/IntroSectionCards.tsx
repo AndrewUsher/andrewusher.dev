@@ -1,77 +1,51 @@
-import {
-  BuildingOfficeIcon,
-  CommandLineIcon,
-  HeartIcon,
-  RectangleGroupIcon,
-  UserIcon,
-} from '@heroicons/react/24/solid'
-import * as React from 'react'
-
-type IntroSectionCardProps = {
+interface IntroSectionCardProps {
   body: string
   heading: string
-  icon: React.ForwardRefExoticComponent<
-    React.PropsWithoutRef<React.SVGProps<SVGSVGElement>> & {
-      title?: string
-      titleId?: string
-    } & React.RefAttributes<SVGSVGElement>
-  >
   url: string
 }
 
 function IntroSectionCard({
   body,
   heading,
-  icon: Icon,
   url,
 }: IntroSectionCardProps) {
   return (
     <a
       href={url}
-      className="card dark:bg-slate-800 flex items-center rounded p-6 shadow-lg transition ease-in-out hover:scale-105"
+      className="rounded-lg p-4 hover:bg-slate-100 dark:hover:bg-neutral-800"
     >
-      <section>
-        <Icon className="mr-4 h-10 w-10 text-sky-600" />
-      </section>
-      <section>
-        <h2 className="mb-2 text-3xl font-bold text-sky-600">{heading}</h2>
-        <p className="text-lg">{body}</p>
-      </section>
+      <h2 className="mb-1 text-2xl font-bold text-sky-700 dark:text-sky-400">{heading}</h2>
+      <p className="text-slate-700 dark:text-slate-300">{body}</p>
     </a>
   )
 }
 
 export function IntroSectionCards() {
   return (
-    <div className="my-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+    <div className="-mx-4 my-12 grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
       <IntroSectionCard
-        body="Loose collection of thoughts, things learned, and who-knows-whats about JavaScript, React, and TypeScript"
+        body="Notes on JavaScript, React, and TypeScript"
         heading="Blog"
-        icon={RectangleGroupIcon}
         url="/blog"
       />
       <IntroSectionCard
-        body="All of the fun things I've been working on"
+        body="Apps and experiments I’ve built"
         heading="Projects"
-        icon={BuildingOfficeIcon}
         url="/projects"
       />
       <IntroSectionCard
         body="The tools I use to build this site"
         heading="Uses"
-        icon={CommandLineIcon}
         url="/uses"
       />
       <IntroSectionCard
-        body="A list of things that I like, in no particular order"
+        body="Articles, videos, newsletters, and games"
         heading="Things I Like"
-        icon={HeartIcon}
         url="/things-i-like"
       />
       <IntroSectionCard
-        body="Any questions? Project ideas? Get in touch with me!"
+        body="Send a question or suggest a project"
         heading="Get In Touch"
-        icon={UserIcon}
         url="/contact"
       />
     </div>
