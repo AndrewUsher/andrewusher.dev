@@ -3,7 +3,7 @@ date: 2026-12-27
 liveProjectLink: https://huedini.andrewusher.dev/
 slug: huedini
 title: Huedini
-summary: A color playground for exploring palettes, making gradients, and testing your eye with color games.
+summary: Build a palette from a photo, check text contrast, share a gradient, or play the daily Rainbow Hunt.
 mainImage:
   src: ./images/huedini/huedini.png
   alt: Huedini showing the blue color 336699 with format and copy controls
@@ -11,18 +11,34 @@ mainImage:
 
 I built [Huedini](https://github.com/AndrewUsher/huedini) around a small interaction. Press Space and the whole page changes color. The interesting part was figuring out how to keep a color once you stumbled across one you liked.
 
-## Keeping a color while changing formats
+## Finding a color again
 
-A designer might send me a hex code, but I might want to adjust its lightness in HSL. I kept the choice of format separate from the color itself. Switching between HEX, RGB, and HSL leaves the background alone and doesn’t count as another roll in Rainbow Hunt.
+**Recent colors** shows the last 30 colors in this tab. If I roll past a shade I like, I can pick it out of the lineup. When I want more colors like it, I can narrow the hue, saturation, and lightness ranges, preview the results, and save those settings as a named preset.
 
-The same idea carries over to sharing. [Open this rose color](https://huedini.andrewusher.dev/#d94d70) and choose Palette. The complementary swatch sits across the color wheel, while the tints below it show what happens as you mix in white.
+A photo works as a starting point, too. Huedini picks out up to five common colors from a PNG or JPEG without uploading the image. To sample a particular pixel, click it or focus the image, move with the arrow keys, and press Enter.
 
-![Huedini pairing rose with turquoise above a scale of lighter rose tints](./images/huedini/palette.png)
+I use **Favorites** to keep a shortlist. Changes sync across tabs in the same browser, and I can undo a removal. With two or more favorites, I can play them as a full-page slideshow. To move them to another browser, I can download a JSON backup and preview which colors an import will add before merging it.
 
-## Taking the color with you
+## Building a palette
 
-Switch to Export and the same rose becomes the first stop of a gradient. With black as the second stop and the angle set to 135 degrees, you can compare the preview directly with the CSS below it.
+[Open this rose color](https://huedini.andrewusher.dev/#d94d70) and choose **Palette**. Click the turquoise swatch to make it the new base color. The whole scale changes with it. Switch between HEX, RGB, and HSL and only the label changes.
 
-![Rose fading to black at 135 degrees, with the CSS and two PNG download sizes](./images/huedini/export.png)
+![Huedini pairing rose with turquoise above a scale of lighter tints and darker shades](./images/huedini/palette.png)
 
-The two outputs serve different purposes. I can paste the CSS into a responsive component or download a fixed-size image for a phone wallpaper.
+For a wider palette, try **Split-complementary** to see the colors on either side of turquoise, or **Square** to get four colors equally spaced around the wheel. **Copy scale CSS** turns the tints and shades into numbered CSS variables.
+
+The contrast checker shows how a text color looks against the background and reports WCAG AA and AAA results for normal and large text. If normal text falls short of AA, it suggests black or white and shows the contrast ratio before you apply it.
+
+## Sharing a gradient
+
+[Try the rose-to-black gradient](https://huedini.andrewusher.dev/#gradient-d94d70-000000-135). The link stores both colors and the angle, so anyone opening it can pick up where I left off.
+
+![Rose fading to black at 135 degrees, with the CSS, a share button, and three PNG sizes](./images/huedini/export.png)
+
+I can use the CSS in a responsive component or download a PNG. Gradients and solid wallpapers both come in portrait, landscape, and 2048 × 2048 square sizes.
+
+## Playing with color
+
+**Guess the Hex** gives you three codes and a background to match. After five rounds, you can compare each missed guess with the answer side by side.
+
+In **Daily Rainbow Hunt**, everyone gets the same sequence of colors each UTC day. Collect all seven stripes to keep your streak going. Huedini tracks your current and longest streaks in the browser. You can copy a finished rainbow as a striped CSS gradient, including past wins from the standard hunt gallery.
