@@ -1,11 +1,12 @@
 import { useState } from 'react'
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sent' | 'failed'>('idle')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setStatus('idle')
     setIsSubmitting(true)
 
     const form = e.currentTarget
@@ -21,10 +22,13 @@ export function ContactForm() {
       })
 
       if (response.ok) {
-        setSubmitted(true)
+        setStatus('sent')
         form.reset()
+      } else {
+        setStatus('failed')
       }
     } catch (error) {
+      setStatus('failed')
       console.error('Form submission error:', error)
     } finally {
       setIsSubmitting(false)
@@ -36,6 +40,7 @@ export function ContactForm() {
       method="POST"
       data-vercel-form="contact"
       onSubmit={handleSubmit}
+      onInput={() => setStatus('idle')}
       className="space-y-4"
     >
       <div>
@@ -102,10 +107,11 @@ export function ContactForm() {
         />
       </div>
 
-      {submitted && (
-        <div className="dark:border-l-yellow-400 dark:bg-sky-700 dark:text-white border-l-8 border-l-sky-500 bg-sky-200/50 p-4">
-          Message sent! I&apos;ll be in touch soon!
-        </div>
+      {status === 'sent' && <p role="status">Message sent.</p>}
+      {status === 'failed' && (
+        <p role="alert" className="text-red-700 dark:text-red-300">
+          Delivery couldn’t be confirmed. Your message is still here. Try sending it again.
+        </p>
       )}
 
       <button
