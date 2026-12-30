@@ -7,6 +7,8 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
   scroll-padding-top: var(--scroll-padding-top);
 }
 
@@ -23,14 +25,6 @@ html {
     font-display: swap;
   }
   
-  body::-webkit-scrollbar {
-    @apply w-4;
-  }
-  
-  body::-webkit-scrollbar-thumb {
-    @apply rounded-md bg-gradient-to-b from-blue-400 to-emerald-400;
-  }
-
   body {
     overflow-x: hidden;
   }

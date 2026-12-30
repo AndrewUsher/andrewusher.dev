@@ -8,11 +8,6 @@ const SiteTitle = Astro.url.pathname === '/' ? 'h1' : 'div'
 
 <header class="bg-white dark:bg-neutral-900" transition:persist={`header-${SiteTitle}`}>
   <div
-    class="top-0 h-1 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600"
-  >
-  </div>
-
-  <div
     class="mx-auto flex max-w-screen-xl flex-col items-center justify-between p-8 lg:flex-row"
   >
     <SiteTitle class="text-4xl font-bold dark:text-white">
