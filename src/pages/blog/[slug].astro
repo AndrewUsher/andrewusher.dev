@@ -77,20 +77,19 @@ const seriesPosts = allBlogPosts.filter(
       ]}
     />
     <div
-      class="relative left-[50%] right-[50%] ml-[-50vw] mr-[-50vw] w-screen bg-gradient-to-tl from-blue-400 to-emerald-400 py-20 px-4 text-center shadow-lg"
+      class="mb-8"
     >
       <h1
-        class="mb-1 break-words text-4xl font-bold text-black md:text-5xl"
+        class="mb-4 break-words text-4xl font-bold dark:text-white md:text-5xl"
         transition:name={`post-title-${slug}`}
         data-pagefind-meta="title"
       >
         {post.data.title}
       </h1>
-      <div class="flex flex-col gap-2 items-center text-black md:text-lg">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-700 dark:text-slate-300">
         <BookmarkButton client:load slug={post.data.slug} title={post.data.title} />
         <time
           datetime={post.data.date.toISOString()}
-          class="text-base text-black md:text-lg"
           transition:name={`post-date-${slug}`}
         >
           Published on {formattedPublishDate}
@@ -98,11 +97,11 @@ const seriesPosts = allBlogPosts.filter(
         <ReadingTime
           minutes={readingTime.minutes}
           display={readingTime.display}
-          className="text-base text-black md:text-lg"
+          className="text-inherit"
         />
         {
           post.data.tags && post.data.tags.length > 0 && (
-            <TagList tags={post.data.tags} className="mt-2" />
+            <TagList tags={post.data.tags} className="w-full" />
           )
         }
       </div>
