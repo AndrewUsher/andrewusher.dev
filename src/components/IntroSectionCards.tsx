@@ -57,7 +57,7 @@ export function IntroSectionCards() {
         url="/projects"
       />
       <IntroSectionCard
-        body="List of my daily drivers and necessities anyways, mostly revolving around my love for Apple"
+        body="The tools I use to build this site"
         heading="Uses"
         icon={CommandLineIcon}
         url="/uses"

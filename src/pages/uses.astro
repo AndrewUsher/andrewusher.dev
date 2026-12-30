@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import Content from '../content/uses-content.mdx'
 import pkg from '../../package.json' with { type: 'json' }
 
 export const prerender = true
 
 const title = 'Uses - Andrew Usher'
 const description =
-  'Tools, software, and hardware I use daily — my editor, desk setup, and the stack behind andrewusher.dev.'
+  'The tools and framework versions behind andrewusher.dev.'
 
 function stripVersion(v: string | undefined) {
   return (v ?? '').replace(/^[\^~>=<\s]+/, '')
@@ -35,13 +34,10 @@ const sentryVersion = stripVersion(
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="mx-auto min-h-[80vh] max-w-screen-xl p-8">
-    <div class="prose mb-8 max-w-screen-xl dark:prose-invert lg:prose-xl">
-      <h2>Uses</h2>
-      <Content />
-
-      <h3>Stack</h3>
-      <p>This site is built with:</p>
+  <main class="mx-auto max-w-screen-xl p-8">
+    <h1 class="mb-8 text-4xl font-bold dark:text-white">Uses</h1>
+    <div class="prose dark:prose-invert lg:prose-xl">
+      <h2>Site stack</h2>
       <ul>
         <li>Astro {astroVersion}</li>
         <li>React {reactVersion}</li>
@@ -50,12 +46,6 @@ const sentryVersion = stripVersion(
         <li>Pagefind {pagefindVersion}</li>
         <li>Sentry {sentryVersion}</li>
       </ul>
-
-      <hr />
-      <p class="text-sm italic">
-        Some links on this page are affiliate links, which means I may earn a small
-        commission if you purchase through them — at no extra cost to you.
-      </p>
     </div>
-  </div>
+  </main>
 </BaseLayout>
