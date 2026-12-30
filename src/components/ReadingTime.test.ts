@@ -63,7 +63,7 @@ describe('ReadingTime', () => {
     expect(classes).toContain('text-sm')
     expect(classes).toContain('tracking-wide')
     expect(classes).toContain('text-slate-700')
-    expect(classes).toContain('dark:text-slate-500')
+    expect(classes).toContain('dark:text-slate-400')
   })
 
   test('applies custom CSS classes when provided', async () => {

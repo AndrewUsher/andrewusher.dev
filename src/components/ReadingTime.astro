@@ -5,7 +5,7 @@ interface Props {
   className?: string
 }
 
-const { minutes, display, className = 'text-sm tracking-wide text-slate-700 dark:text-slate-500' } = Astro.props
+const { minutes, display, className = 'text-sm tracking-wide text-slate-700 dark:text-slate-400' } = Astro.props
 
 // Generate display string if not provided
 const readingTimeText = display ?? (minutes < 1 ? '< 1 min read' : `${minutes} min read`)

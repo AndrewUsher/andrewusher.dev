@@ -45,7 +45,7 @@ const sortedPosts = posts.sort(
           <BookmarkButton client:load slug={post.data.slug} title={post.data.title} />
         </div>
       )}
-      <div class="flex flex-col gap-1 text-sm tracking-wide text-slate-700 dark:text-slate-500">
+      <div class="flex flex-col gap-1 text-sm tracking-wide text-slate-700 dark:text-slate-400">
         <time
           datetime={dayjs(post.data.date).format('YYYY-MM-DD')}
           transition:name={`post-date-${post.data.slug}`}
